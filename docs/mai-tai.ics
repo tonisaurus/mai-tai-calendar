@@ -491,14 +491,15 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:bondsports-event-7038631@mai-tai-calendar
-DTSTAMP:20261124T233115Z
-LAST-MODIFIED:20261124T233115Z
-SEQUENCE:0
+DTSTAMP:20261128T214655Z
+LAST-MODIFIED:20261128T214655Z
+SEQUENCE:1
 DTSTART:20261208T053000Z
 DTEND:20261208T061500Z
-SUMMARY:Kits Team vs Mai Tai
-DESCRIPTION:Kits Team (home) vs Mai Tai (away)\nField 1\n\nStandings and re
- cords are added the week of the game.\n\nUpdated Nov 24\, 2026 3:31 PM PST
+SUMMARY:Kit's Team vs Mai Tai
+DESCRIPTION:Kit's Team (home) vs Mai Tai (away)\nField 1\n\nStandings and r
+ ecords are added the week of the game.\n\nUpdated Nov 28\, 2026 1:46 PM PS
+ T
 LOCATION:Sports House\, 3151 Edison Way\, Redwood City\, CA 94063
 STATUS:CONFIRMED
 TRANSP:OPAQUE
@@ -578,14 +579,15 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:bondsports-event-7038916@mai-tai-calendar
-DTSTAMP:20261124T233115Z
-LAST-MODIFIED:20261124T233115Z
-SEQUENCE:0
+DTSTAMP:20261128T214655Z
+LAST-MODIFIED:20261128T214655Z
+SEQUENCE:1
 DTSTART:20270202T030000Z
 DTEND:20270202T034500Z
-SUMMARY:Mai Tai vs Kits Team
-DESCRIPTION:Mai Tai (home) vs Kits Team (away)\nField 1\n\nStandings and re
- cords are added the week of the game.\n\nUpdated Nov 24\, 2026 3:31 PM PST
+SUMMARY:Mai Tai vs Kit's Team
+DESCRIPTION:Mai Tai (home) vs Kit's Team (away)\nField 1\n\nStandings and r
+ ecords are added the week of the game.\n\nUpdated Nov 28\, 2026 1:46 PM PS
+ T
 LOCATION:Sports House\, 3151 Edison Way\, Redwood City\, CA 94063
 STATUS:CONFIRMED
 TRANSP:OPAQUE
