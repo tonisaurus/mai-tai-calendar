@@ -477,29 +477,36 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:bondsports-event-7038543@mai-tai-calendar
-DTSTAMP:20261125T033534Z
-LAST-MODIFIED:20261125T033534Z
-SEQUENCE:1
+DTSTAMP:20261201T092605Z
+LAST-MODIFIED:20261201T092605Z
+SEQUENCE:2
 DTSTART:20261201T044000Z
 DTEND:20261201T052500Z
-SUMMARY:Serendipity vs Mai Tai
-DESCRIPTION:Serendipity (home) vs Mai Tai (away)\nField 1\n\nNo games playe
- d yet this season.\n\nUpdated Nov 24\, 2026 7:35 PM PST
+SUMMARY:Serendipity 4 - 6 Mai Tai (W)
+DESCRIPTION:Final: Serendipity 4 - 6 Mai Tai (W)\nField 1\n\nStandings afte
+ r this game:\n1. Manchester 1-0\, 3 pts\, GD +3\n2. Phantom FC 1-0\, 3 pts
+ \, GD +1\n3. Kit's Team 1-0\, 3 pts\, GD +1\n4. Mai Tai 1-0\, 3 pts\, GD +
+ 2\n5. Latin Girls 0-1\, 0 pts\, GD -1\n6. Barracuda 0-1\, 0 pts\, GD -3\n6
+ . AC Milan 0-1\, 0 pts\, GD -1\n8. Serendipity 0-1\, 0 pts\, GD -2\n\nUpda
+ ted Dec 1\, 2026 1:26 AM PST
 LOCATION:Sports House\, 3151 Edison Way\, Redwood City\, CA 94063
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:bondsports-event-7038631@mai-tai-calendar
-DTSTAMP:20261128T214655Z
-LAST-MODIFIED:20261128T214655Z
-SEQUENCE:1
+DTSTAMP:20261201T092605Z
+LAST-MODIFIED:20261201T092605Z
+SEQUENCE:2
 DTSTART:20261208T053000Z
 DTEND:20261208T061500Z
-SUMMARY:Kit's Team vs Mai Tai
-DESCRIPTION:Kit's Team (home) vs Mai Tai (away)\nField 1\n\nStandings and r
- ecords are added the week of the game.\n\nUpdated Nov 28\, 2026 1:46 PM PS
- T
+SUMMARY:Kit's Team (3rd\, 1-0) vs Mai Tai (4th\, 1-0)
+DESCRIPTION:Kit's Team (home) vs Mai Tai (away)\nField 1\n\nStandings:\n1. 
+ Manchester 1-0\, 3 pts\, GD +3\n2. Phantom FC 1-0\, 3 pts\, GD +1\n3. Kit'
+ s Team 1-0\, 3 pts\, GD +1\n4. Mai Tai 1-0\, 3 pts\, GD +2\n5. Latin Girls
+  0-1\, 0 pts\, GD -1\n6. Barracuda 0-1\, 0 pts\, GD -3\n6. AC Milan 0-1\, 
+ 0 pts\, GD -1\n8. Serendipity 0-1\, 0 pts\, GD -2\n\nUpdated Dec 1\, 2026 
+ 1:26 AM PST
 LOCATION:Sports House\, 3151 Edison Way\, Redwood City\, CA 94063
 STATUS:CONFIRMED
 TRANSP:OPAQUE
