@@ -161,36 +161,36 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:bondsports-event-5727513@mai-tai-calendar
-DTSTAMP:20260915T162134Z
-LAST-MODIFIED:20260915T162134Z
-SEQUENCE:2
+DTSTAMP:20261205T201133Z
+LAST-MODIFIED:20261205T201133Z
+SEQUENCE:3
 DTSTART:20260721T022000Z
 DTEND:20260721T030500Z
 SUMMARY:Latin Girls 1 - 2 Mai Tai (W)
 DESCRIPTION:Final: Latin Girls 1 - 2 Mai Tai (W)\nField 1\n\nStandings afte
  r this game:\n1. Phantom FC 1-0\, 3 pts\, GD +4\n2. Milan Mujeres 1-0\, 3 
- pts\, GD +9\n3. Manchester 1-0\, 3 pts\, GD +3\n4. Mai Tai 1-0\, 3 pts\, G
+ pts\, GD +9\n2. Manchester 1-0\, 3 pts\, GD +3\n2. Mai Tai 1-0\, 3 pts\, G
  D +1\n5. Latin Girls 0-1\, 0 pts\, GD -1\n6. Once Estrellas 0-1\, 0 pts\, 
- GD -3\n7. Serendipity 0-1\, 0 pts\, GD -4\n8. Barracuda 0-1\, 0 pts\, GD -
- 9\n\nUpdated Sep 15\, 2026 9:21 AM PDT
+ GD -3\n6. Serendipity 0-1\, 0 pts\, GD -4\n8. Barracuda 0-1\, 0 pts\, GD -
+ 9\n\nUpdated Dec 5\, 2026 12:11 PM PST
 LOCATION:Sports House\, 3151 Edison Way\, Redwood City\, CA 94063
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:bondsports-event-5727518@mai-tai-calendar
-DTSTAMP:20260915T162134Z
-LAST-MODIFIED:20260915T162134Z
-SEQUENCE:2
+DTSTAMP:20261205T201133Z
+LAST-MODIFIED:20261205T201133Z
+SEQUENCE:3
 DTSTART:20260728T031000Z
 DTEND:20260728T035500Z
 SUMMARY:Milan Mujeres 2 - 0 Mai Tai (L)
 DESCRIPTION:Final: Milan Mujeres 2 - 0 Mai Tai (L)\nField 1\n\nStandings af
- ter this game:\n1. Milan Mujeres 2-0\, 6 pts\, GD +11\n2. Phantom FC 2-0\,
+ ter this game:\n1. Milan Mujeres 2-0\, 6 pts\, GD +11\n1. Phantom FC 2-0\,
   6 pts\, GD +9\n3. Mai Tai 1-1\, 3 pts\, GD -1\n4. Latin Girls 1-1\, 3 pts
  \, GD +3\n5. Serendipity 1-1\, 3 pts\, GD +1\n6. Manchester 1-1\, 3 pts\, 
  GD -1\n7. Once Estrellas 0-2\, 0 pts\, GD -8\n8. Barracuda 0-2\, 0 pts\, G
- D -14\n\nUpdated Sep 15\, 2026 9:21 AM PDT
+ D -14\n\nUpdated Dec 5\, 2026 12:11 PM PST
 LOCATION:Sports House\, 3151 Edison Way\, Redwood City\, CA 94063
 STATUS:CONFIRMED
 TRANSP:OPAQUE
@@ -251,9 +251,9 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:bondsports-event-5727532@mai-tai-calendar
-DTSTAMP:20260915T162134Z
-LAST-MODIFIED:20260915T162134Z
-SEQUENCE:2
+DTSTAMP:20261205T201133Z
+LAST-MODIFIED:20261205T201133Z
+SEQUENCE:3
 DTSTART:20260825T013000Z
 DTEND:20260825T021500Z
 SUMMARY:Once Estrellas 1 - 6 Mai Tai (W)
@@ -261,8 +261,8 @@ DESCRIPTION:Final: Once Estrellas 1 - 6 Mai Tai (W)\nField 1\n\nStandings a
  fter this game:\n1. Milan Mujeres 6-0\, 18 pts\, GD +26\n2. Phantom FC 6-0
  \, 18 pts\, GD +28\n3. Mai Tai 4-2\, 12 pts\, GD +14\n4. Latin Girls 3-3\,
   9 pts\, GD +12\n5. Serendipity 2-4\, 6 pts\, GD -7\n6. Once Estrellas 1-5
- \, 3 pts\, GD -20\n7. Manchester 1-5\, 3 pts\, GD -21\n8. Barracuda 1-5\, 
- 3 pts\, GD -32\n\nUpdated Sep 15\, 2026 9:21 AM PDT
+ \, 3 pts\, GD -20\n6. Manchester 1-5\, 3 pts\, GD -21\n8. Barracuda 1-5\, 
+ 3 pts\, GD -32\n\nUpdated Dec 5\, 2026 12:11 PM PST
 LOCATION:Sports House\, 3151 Edison Way\, Redwood City\, CA 94063
 STATUS:CONFIRMED
 TRANSP:OPAQUE
@@ -319,36 +319,36 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:bondsports-event-6526177@mai-tai-calendar
-DTSTAMP:20261006T193559Z
-LAST-MODIFIED:20261006T193559Z
-SEQUENCE:3
+DTSTAMP:20261205T201133Z
+LAST-MODIFIED:20261205T201133Z
+SEQUENCE:4
 DTSTART:20260929T025000Z
 DTEND:20260929T033500Z
 SUMMARY:Mai Tai 8 - 3 Serendipity (W)
 DESCRIPTION:Final: Mai Tai 8 - 3 Serendipity (W)\nField 1\n\nStandings afte
  r this game:\n1. Phantom FC 1-0\, 3 pts\, GD +5\n2. Milan Mujeres 1-0\, 3 
  pts\, GD +6\n3. JSC 1-0\, 3 pts\, GD +3\n4. Mai Tai 1-0\, 3 pts\, GD +5\n5
- . Latin Girls 0-1\, 0 pts\, GD -3\n6. Manchester 0-1\, 0 pts\, GD -5\n7. B
+ . Latin Girls 0-1\, 0 pts\, GD -3\n5. Manchester 0-1\, 0 pts\, GD -5\n7. B
  arracuda 0-1\, 0 pts\, GD -6\n8. Serendipity 0-1\, 0 pts\, GD -5\n\nUpdate
- d Oct 6\, 2026 12:35 PM PDT
+ d Dec 5\, 2026 12:11 PM PST
 LOCATION:Sports House\, 3151 Edison Way\, Redwood City\, CA 94063
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:bondsports-event-6526211@mai-tai-calendar
-DTSTAMP:20261013T201640Z
-LAST-MODIFIED:20261013T201640Z
-SEQUENCE:3
+DTSTAMP:20261205T201133Z
+LAST-MODIFIED:20261205T201133Z
+SEQUENCE:4
 DTSTART:20261006T043000Z
 DTEND:20261006T051500Z
 SUMMARY:Mai Tai 7 - 1 Manchester (W)
 DESCRIPTION:Final: Mai Tai 7 - 1 Manchester (W)\nField 1\n\nStandings after
   this game:\n1. Phantom FC 2-0\, 6 pts\, GD +11\n2. Mai Tai 2-0\, 6 pts\, 
- GD +11\n3. JSC 2-0\, 6 pts\, GD +4\n4. Milan Mujeres 1-1\, 3 pts\, GD +5\n
+ GD +11\n2. JSC 2-0\, 6 pts\, GD +4\n4. Milan Mujeres 1-1\, 3 pts\, GD +5\n
  5. Latin Girls 1-1\, 3 pts\, GD -2\n6. Serendipity 0-2\, 0 pts\, GD -6\n7.
   Manchester 0-2\, 0 pts\, GD -11\n8. Barracuda 0-2\, 0 pts\, GD -12\n\nUpd
- ated Oct 13\, 2026 1:16 PM PDT
+ ated Dec 5\, 2026 12:11 PM PST
 LOCATION:Sports House\, 3151 Edison Way\, Redwood City\, CA 94063
 STATUS:CONFIRMED
 TRANSP:OPAQUE
