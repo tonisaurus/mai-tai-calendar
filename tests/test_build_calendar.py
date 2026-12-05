@@ -147,8 +147,9 @@ class StandingsHistoryTests(unittest.TestCase):
 
     def test_cutoff_only_counts_games_through_that_day(self):
         week1 = bc.compute_standings(self.GAMES, 907, self.TZ, bc.Ruleset(), through=(NOW - timedelta(days=14)).astimezone(self.TZ).date())
+        # C and D drew each other and are identical on every criterion, so they share rank 2 and B is 4th.
         self.assertEqual(self.table(week1), [
-            (1, "A", "1-0", 3, 3, 1), (2, "C", "0-0-1", 1, 2, 2), (3, "D", "0-0-1", 1, 2, 2), (4, "B", "0-1", 0, 1, 3),
+            (1, "A", "1-0", 3, 3, 1), (2, "C", "0-0-1", 1, 2, 2), (2, "D", "0-0-1", 1, 2, 2), (4, "B", "0-1", 0, 1, 3),
         ])
 
     def test_standings_after_uses_api_table_for_latest_week_and_rebuilds_older_weeks(self):
@@ -169,20 +170,55 @@ class StandingsHistoryTests(unittest.TestCase):
         rows = bc.compute_standings(games, 907, self.TZ, bc.Ruleset()).rows
         self.assertEqual([(r.team, r.points, r.goals_against) for r in rows[:2]], [("P", 6, 5), ("Q", 6, 1)])
 
-    def test_ruleset_points_and_fallback_criteria(self):
-        # Two-point wins, and nothing in the published criteria separates E and F (never met, same GA):
-        # the fallback goal-difference criterion does.
+    def test_ruleset_points_and_shared_ranks(self):
+        # Two-point wins, and nothing in the published criteria separates E and F (never met, same
+        # goals against): they share rank 1, the next team is 3, and goal difference only decides
+        # which of the two is listed first.
         rules = bc.Ruleset(win=2, tie=1, loss=0, criteria=("league_points", "points_against"))
         games = [played(1, "E ", "G ", 4, 1, 7), played(2, "F ", "H ", 2, 1, 7)]
         rows = bc.compute_standings(games, 907, self.TZ, rules).rows
-        self.assertEqual([(r.team, r.points) for r in rows], [("E", 2), ("F", 2), ("H", 0), ("G", 0)])
-        self.assertEqual(rules.ranking, ("league_points", "points_against", "point_differential", "points_scored"))
+        self.assertEqual([(r.rank, r.team, r.points) for r in rows],
+                         [(1, "E", 2), (1, "F", 2), (3, "H", 0), (4, "G", 0)])
 
-    def test_mismatch_detection(self):
+    def test_teams_the_league_cannot_separate_share_a_rank(self):
+        # Mirrors the real table: two teams 0-1 with the same goals against and no head-to-head are
+        # both ranked 6 by Bond Sports, which then skips 7.
+        rules = bc.Ruleset()
+        games = [played(1, "W ", "Barracuda ", 4, 1, 7), played(2, "X ", "AC Milan ", 4, 1, 7)]
+        rows = bc.compute_standings(games, 907, self.TZ, rules).rows
+        self.assertEqual([(r.rank, r.team) for r in rows], [(1, "W"), (1, "X"), (3, "AC Milan"), (3, "Barracuda")])
+
+    def test_rank_teams_returns_tiers(self):
+        games = [played(1, "W ", "Barracuda ", 4, 1, 7), played(2, "X ", "AC Milan ", 4, 1, 7)]
+        tally = {n: bc.Tally() for n in ("W", "X", "Barracuda", "AC Milan")}
+        for n in ("W", "X"):
+            tally[n].wins, tally[n].goals_for, tally[n].goals_against = 1, 4, 1
+        for n in ("Barracuda", "AC Milan"):
+            tally[n].losses, tally[n].goals_for, tally[n].goals_against = 1, 1, 4
+        tiers = bc.rank_teams(tally, games, bc.Ruleset())
+        self.assertEqual([sorted(t) for t in tiers], [["W", "X"], ["AC Milan", "Barracuda"]])
+
+    def test_mismatch_detection_reports_only_the_teams_that_differ(self):
         computed = bc.compute_standings(self.GAMES, 907, self.TZ, bc.Ruleset())
         self.assertEqual(bc.standings_mismatch(computed, computed), [])
-        swapped = bc.Standings(division="Div", rows=[computed.rows[1], computed.rows[0]] + computed.rows[2:], division_id=907)
-        self.assertTrue(bc.standings_mismatch(swapped, computed))
+
+        # Listing order alone is not a mismatch: each team keeps its own rank.
+        reordered = bc.Standings(division="Div", division_id=907,
+                                 rows=[computed.rows[1], computed.rows[0]] + list(computed.rows[2:]))
+        self.assertEqual(bc.standings_mismatch(reordered, computed), [])
+
+        # A genuinely different rank is.
+        moved = bc.Standing(**{**vars(computed.rows[0]), "rank": 9})
+        wrong = bc.Standings(division="Div", division_id=907, rows=[moved] + list(computed.rows[1:]))
+        lines = bc.standings_mismatch(wrong, computed)
+        self.assertEqual(len(lines), 1)
+        self.assertIn(computed.rows[0].team, lines[0])
+        self.assertIn("league says 9.", lines[0])
+
+        # So is a team the league knows about and we do not.
+        extra = bc.Standings(division="Div", division_id=907,
+                             rows=list(computed.rows) + [bc.Standing("Ghost", 9, 0, 0, 0, 0, 0, 0)])
+        self.assertIn("rebuilt says absent", bc.standings_mismatch(extra, computed)[0])
 
 
 class DescriptionTests(unittest.TestCase):
@@ -320,15 +356,27 @@ class FetchTests(unittest.TestCase):
     def test_does_not_retry_client_errors(self):
         with mock.patch.object(bc.urllib.request, "urlopen", side_effect=urllib.error.HTTPError("u", 404, "gone", {}, None)) as urlopen, \
                 mock.patch.object(bc.time, "sleep") as sleep:
-            with self.assertRaises(urllib.error.HTTPError):
-                bc.fetch_json("https://example.test")
+            with self.assertRaises(bc.FetchError) as caught:
+                bc.fetch_json("https://example.test/seasons")
         self.assertEqual(urlopen.call_count, 1)
         sleep.assert_not_called()
+        # The URL must survive into the message: a bare "HTTP Error 404: Not Found" in a run log
+        # does not say which route Bond Sports retired.
+        self.assertEqual(caught.exception.status, 404)
+        self.assertIn("https://example.test/seasons", str(caught.exception))
+
+    def test_gives_up_with_the_url_on_network_errors(self):
+        with mock.patch.object(bc.urllib.request, "urlopen", side_effect=urllib.error.URLError("boom")), \
+                mock.patch.object(bc.time, "sleep"), redirect_stderr(io.StringIO()):
+            with self.assertRaises(bc.FetchError) as caught:
+                bc.fetch_json("https://example.test/seasons")
+        self.assertIsNone(caught.exception.status)
+        self.assertIn("https://example.test/seasons", str(caught.exception))
 
     def test_gives_up_after_last_attempt(self):
         with mock.patch.object(bc.urllib.request, "urlopen", side_effect=urllib.error.URLError("boom")) as urlopen, \
                 mock.patch.object(bc.time, "sleep"), redirect_stderr(io.StringIO()):
-            with self.assertRaises(urllib.error.URLError):
+            with self.assertRaises(bc.FetchError):
                 bc.fetch_json("https://example.test")
         self.assertEqual(urlopen.call_count, bc.FETCH_ATTEMPTS)
 
@@ -336,7 +384,8 @@ class FetchTests(unittest.TestCase):
 class MainTests(unittest.TestCase):
     def test_refuses_to_publish_empty_calendar(self):
         config = {"team": TEAM, "calendar_name": "x", "timezone": "UTC", "api_base": "https://api.test", "output": "out.ics",
-                  "state_file": "state.json", "cache_dir": "seasons", "program_id": 1, "season_name_contains": "Monday"}
+                  "state_file": "state.json", "cache_dir": "seasons", "program_id": 1, "season_name_contains": "Monday",
+                  "organization_id": 578}
         with tempfile.TemporaryDirectory() as tmp:
             config_path = Path(tmp) / "config.json"
             config_path.write_text(json.dumps(config))
@@ -356,11 +405,45 @@ class DiscoveryTests(unittest.TestCase):
         {"id": 3, "name": "13. Monday Women's Sept-Nov 26", "startDate": "2026-09-28", "endDate": "2026-11-23"},
     ]}
 
+    def page(self, rows, current=1, total=1):
+        return {"data": rows, "meta": {"currentPage": current, "totalPages": total}}
+
     def test_discover_filters_by_name_case_insensitively(self):
-        with mock.patch.object(bc, "fetch_json", return_value=self.LISTING):
-            found = bc.discover_seasons("https://api.test", 13888, "monday women's")
+        with mock.patch.object(bc, "fetch_json", return_value=self.page(self.LISTING["data"])):
+            found = bc.discover_seasons("https://api.test", 13888, "monday women's", org_id=578)
             self.assertEqual([s["id"] for s in found], [1, 3])
-            self.assertEqual(len(bc.discover_seasons("https://api.test", 13888, None)), 3)
+            self.assertEqual(len(bc.discover_seasons("https://api.test", 13888, None, org_id=578)), 3)
+
+    def test_discover_skips_rows_without_dates(self):
+        rows = self.LISTING["data"] + [{"id": 9, "name": "Monday Women's TBD", "startDate": None, "endDate": None}]
+        with mock.patch.object(bc, "fetch_json", return_value=self.page(rows)):
+            found = bc.discover_seasons("https://api.test", 13888, "Monday Women's", org_id=578)
+        self.assertEqual([s["id"] for s in found], [1, 3])
+
+    def test_organization_id_is_looked_up_when_not_configured(self):
+        with mock.patch.object(bc, "fetch_json", return_value={"organizationId": 578}) as fetch:
+            self.assertEqual(bc.organization_id("https://api.test", 13888), 578)
+        self.assertEqual(fetch.call_args.args[0], "https://api.test/programs/13888")
+        with mock.patch.object(bc, "fetch_json") as fetch:
+            self.assertEqual(bc.organization_id("https://api.test", 13888, 42), 42)
+        fetch.assert_not_called()
+
+    def test_fetch_sessions_follows_pagination(self):
+        pages = [self.page([{"id": 1}], 1, 3), self.page([{"id": 2}], 2, 3), self.page([{"id": 3}], 3, 3)]
+        with mock.patch.object(bc, "fetch_json", side_effect=pages) as fetch:
+            rows = bc.fetch_sessions("https://api.test", 578, 13888)
+        self.assertEqual([r["id"] for r in rows], [1, 2, 3])
+        self.assertEqual(fetch.call_count, 3)
+        urls = [c.args[0] for c in fetch.call_args_list]
+        self.assertTrue(all("/api/organization/578/programs/13888/sessions" in u for u in urls))
+        self.assertTrue(all("includePast=true" in u for u in urls))
+        self.assertEqual([u.split("page=")[1].split("&")[0] for u in urls], ["1", "2", "3"])
+
+    def test_fetch_sessions_stops_if_the_server_never_ends_the_listing(self):
+        with mock.patch.object(bc, "fetch_json", return_value=self.page([{"id": 1}], 1, 999)) as fetch, \
+                redirect_stderr(io.StringIO()):
+            bc.fetch_sessions("https://api.test", 578, 13888)
+        self.assertEqual(fetch.call_count, bc.MAX_LISTING_PAGES)
 
     def test_live_window(self):
         upcoming = self.LISTING["data"][2]  # Sep 28 to Nov 23

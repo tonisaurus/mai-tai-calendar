@@ -21,7 +21,8 @@ written into each event's location.
 ## How it works
 
 - [`build_calendar.py`](build_calendar.py) discovers seasons on its own: it lists the program's seasons
-  (`programs-seasons/program/<program_id>`), keeps the ones whose name contains `season_name_contains`
+  (`api/organization/<org>/programs/<program_id>/sessions`, paginated; the organization is looked up from
+  `programs/<program_id>` unless `organization_id` is set in the config), keeps the ones whose name contains `season_name_contains`
   (case-insensitive), maps each to its competition and stages (`program_seasons/<id>/competition`), then
   fetches each stage's schedule and standings plus the scoring ruleset. Seasons the team does not appear in
   are ignored. Python 3.9+, no dependencies.
@@ -37,8 +38,10 @@ written into each event's location.
   change when an event actually changes. That also means a run only commits when there is news.
 - Standings for past games are rebuilt from results using the league's published ruleset (points per
   win/tie/loss and ranking criteria: league points, then head-to-head record among tied teams, then fewest
-  goals against; goal difference and goals for are applied as fallbacks). The most recent game day uses
-  the league's table directly, and the build logs a warning if the rebuilt table ever disagrees with it.
+  goals against). Teams the criteria cannot separate share a rank, as Bond Sports reports them (5, 6, 6, 8);
+  goal difference and goals for only decide the order tied teams are listed in. The most recent game day
+  uses the league's table directly, and the build logs a warning naming any team whose rebuilt rank, record
+  or points disagrees with the league's.
 - [`.github/workflows/update-calendar.yml`](.github/workflows/update-calendar.yml) runs the script twice a
   day (14:23 and 20:23 UTC; off the hour because GitHub drops :00 schedules under load), and on any change
   to the config or script, then commits the result. GitHub Pages serves the `docs/` folder.
@@ -62,9 +65,14 @@ automatically once the league builds the schedule. The only reasons to touch `co
 changing its name or league (`team`, `season_name_contains`), or Sports House moving to a new Bond Sports
 program (`program_id`, the number in the league page URL).
 
-API requests per run: one for the season listing, plus four per live season (competition, standings, and
-one per stage for scores; the ruleset is fetched once and cached). Nothing is fetched for cached seasons,
-so it is 6 requests most of the year and about 10 during the two weeks when seasons overlap.
+API requests per run: one to resolve the organization, one per page of the season listing, plus four per
+live season (competition, standings, and one per stage for scores; the ruleset is fetched once and cached).
+Nothing is fetched for cached seasons, so it is about 7 most of the year and about 11 during the two weeks
+when seasons overlap.
+
+If a run fails with a 404 on a route that used to work, Bond Sports has changed its API. The error names the
+URL; open the league's own schedule page and look at what it calls now (that is how both the season listing
+and the season-to-competition mapping were found).
 
 ## Running locally
 

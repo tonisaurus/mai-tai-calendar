@@ -147,9 +147,9 @@ class Standings:
         return bool(self.rows) and all(row.rank > 0 for row in self.rows)
 
 
-# Applied after the league's published ranking criteria, so teams the rules leave tied are
-# still ordered the way readers expect rather than alphabetically.
-FALLBACK_CRITERIA = ("point_differential", "points_scored")
+# Teams the league's criteria leave tied share a rank. These decide only the order they are
+# listed in, so the tie does not read as alphabetical; they never split a shared rank.
+DISPLAY_ORDER_CRITERIA = ("point_differential", "points_scored")
 
 
 @dataclass(frozen=True)
@@ -159,10 +159,6 @@ class Ruleset:
     tie: int = 1
     loss: int = 0
     criteria: tuple[str, ...] = ("league_points", "head_to_head_record", "points_against")
-
-    @property
-    def ranking(self) -> tuple[str, ...]:
-        return self.criteria + tuple(c for c in FALLBACK_CRITERIA if c not in self.criteria)
 
 
 @dataclass(frozen=True)
@@ -191,6 +187,23 @@ def clean_name(name: Optional[str]) -> str:
 FETCH_ATTEMPTS = 3
 FETCH_BACKOFF_SECONDS = 5
 
+# How many pages of a paginated listing to walk before giving up, so a server that always reports
+# another page cannot spin forever.
+MAX_LISTING_PAGES = 20
+
+
+class FetchError(RuntimeError):
+    """A request that failed for good, carrying the URL so the run log says what broke.
+
+    Bond Sports has retired a route under us before; without the URL the log just said
+    "HTTP Error 404: Not Found", which says nothing about which call to go and look at.
+    """
+
+    def __init__(self, url: str, reason: str):
+        super().__init__(f"{reason} from {url}")
+        self.url = url
+        self.status = int(reason.split()[1]) if reason.startswith("HTTP ") else None
+
 
 def fetch_json(url: str):
     """GET a JSON document, retrying transient failures (network errors, 5xx) with backoff.
@@ -207,11 +220,11 @@ def fetch_json(url: str):
             return json.loads(body) if body.strip() else None
         except urllib.error.HTTPError as exc:
             if exc.code < 500 or attempt == FETCH_ATTEMPTS:
-                raise
+                raise FetchError(url, f"HTTP {exc.code} {exc.reason}") from exc
             error = exc
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
             if attempt == FETCH_ATTEMPTS:
-                raise
+                raise FetchError(url, str(exc)) from exc
             error = exc
         delay = FETCH_BACKOFF_SECONDS * attempt
         print(f"warning: {url} failed ({error}); retrying in {delay}s", file=sys.stderr)
@@ -296,15 +309,40 @@ def parse_ruleset(raw: Optional[dict]) -> Ruleset:
 # ----------------------------------------------------------------------- discovery
 
 
-def discover_seasons(api_base: str, program_id: int, name_contains: Optional[str]) -> list[dict]:
+def organization_id(api_base: str, program_id: int, configured: Optional[int] = None) -> int:
+    """The organization that runs the program. Looked up rather than configured, so the listing URL
+    keeps working if the league is ever moved between organizations."""
+    if configured is not None:
+        return int(configured)
+    return int((fetch_json(f"{api_base}/programs/{program_id}") or {})["organizationId"])
+
+
+def fetch_sessions(api_base: str, org_id: int, program_id: int) -> list[dict]:
+    """Every session (season) of a program, following the listing's pagination."""
+    sessions: list[dict] = []
+    page = 1
+    while page <= MAX_LISTING_PAGES:
+        url = (f"{api_base}/api/organization/{org_id}/programs/{program_id}/sessions"
+               f"?page={page}&itemsPerPage=100&includePast=true&orderBy=ordinal&order=ASC")
+        body = fetch_json(url) or {}
+        sessions.extend(body.get("data") or [])
+        meta = body.get("meta") or {}
+        if page >= int(meta.get("totalPages") or 1):
+            return sessions
+        page += 1
+    print(f"warning: stopped after {MAX_LISTING_PAGES} pages of sessions", file=sys.stderr)
+    return sessions
+
+
+def discover_seasons(api_base: str, program_id: int, name_contains: Optional[str],
+                     org_id: Optional[int] = None) -> list[dict]:
     """The program's seasons whose name contains the configured text (case-insensitive)."""
-    listing = fetch_json(f"{api_base}/programs-seasons/program/{program_id}") or {}
-    seasons = listing.get("data", []) if isinstance(listing, dict) else listing
+    sessions = fetch_sessions(api_base, organization_id(api_base, program_id, org_id), program_id)
     needle = (name_contains or "").strip().casefold()
     return [
         {"id": int(s["id"]), "name": s["name"], "startDate": s["startDate"], "endDate": s["endDate"]}
-        for s in seasons
-        if needle in s["name"].casefold()
+        for s in sessions
+        if needle in s["name"].casefold() and s.get("startDate") and s.get("endDate")
     ]
 
 
@@ -347,8 +385,8 @@ def fetch_season(api_base: str, season: dict, team: str, cached: Optional[dict] 
     if stages and ruleset is None:
         try:
             ruleset = fetch_json(f"{base}/{stages[0]['id']}/ruleset")
-        except urllib.error.HTTPError as exc:
-            if exc.code != 404:
+        except FetchError as exc:
+            if exc.status != 404:  # a stage without a ruleset just falls back to the defaults
                 raise
 
     return {
@@ -395,7 +433,8 @@ def load_seasons(config: dict, cache_dir: Path, today: date) -> list[Season]:
     """
     api_base, team = config["api_base"], config["team"]
     cached = {int(p.stem): json.loads(p.read_text(encoding="utf-8")) for p in cache_dir.glob("*.json")}
-    listed = {s["id"]: s for s in discover_seasons(api_base, config["program_id"], config.get("season_name_contains"))}
+    listed = {s["id"]: s for s in discover_seasons(
+        api_base, config["program_id"], config.get("season_name_contains"), config.get("organization_id"))}
     known = {**{sid: b["season"] for sid, b in cached.items()}, **listed}  # the listing is the fresher source
     kept = seasons_to_keep(list(known.values()), today, config.get("keep_seasons", DEFAULT_KEEP_SEASONS))
 
@@ -445,12 +484,13 @@ def counted_games(games: list[Game], division_id: Optional[int], tz: ZoneInfo, t
     ]
 
 
-def rank_teams(tally: dict[str, Tally], results: list[Game], rules: Ruleset) -> list[str]:
-    """Order teams by the league's ranking criteria, applied in turn to break ties.
+def rank_teams(tally: dict[str, Tally], results: list[Game], rules: Ruleset) -> list[list[str]]:
+    """Teams grouped into tiers, best first, by the league's ranking criteria applied in turn.
 
-    Supported criteria are the ones Bond Sports publishes: league_points, head_to_head_record
-    (points earned in games among the tied teams), points_against, point_differential,
-    points_scored and wins. Anything still tied after the fallbacks is ordered by name.
+    Teams the criteria cannot separate stay in one tier and so share a rank, the way Bond Sports
+    reports them (5, 6, 6, 8). Supported criteria are the ones it publishes: league_points,
+    head_to_head_record (points earned in games among the tied teams), points_against,
+    point_differential, points_scored and wins.
     """
     def head_to_head(team: str, group: list[str]) -> int:
         points = 0
@@ -473,18 +513,22 @@ def rank_teams(tally: dict[str, Tally], results: list[Game], rules: Ruleset) -> 
             "wins": lambda: t.wins,
         }.get(criterion, lambda: 0)()
 
-    def order(group: list[str], criteria: tuple[str, ...]) -> list[str]:
-        if len(group) == 1:
-            return group
-        if not criteria:
-            return sorted(group, key=str.casefold)
-        keyed = {team: metric(criteria[0], team, group) for team in group}
-        ordered: list[str] = []
-        for value in sorted(set(keyed.values()), reverse=True):
-            ordered.extend(order([team for team in group if keyed[team] == value], criteria[1:]))
-        return ordered
+    def tied(group: list[str]) -> list[str]:
+        """One tier: a shared rank, listed so the tie does not read as alphabetical."""
+        return sorted(group, key=lambda t: ([-metric(c, t, group) for c in DISPLAY_ORDER_CRITERIA], t.casefold()))
 
-    return order(sorted(tally), rules.ranking)
+    def order(group: list[str], criteria: tuple[str, ...]) -> list[list[str]]:
+        if len(group) == 1:
+            return [group]
+        if not criteria:
+            return [tied(group)]
+        keyed = {team: metric(criteria[0], team, group) for team in group}
+        tiers: list[list[str]] = []
+        for value in sorted(set(keyed.values()), reverse=True):
+            tiers.extend(order([team for team in group if keyed[team] == value], criteria[1:]))
+        return tiers
+
+    return order(sorted(tally), rules.criteria)
 
 
 def compute_standings(games: list[Game], division_id: Optional[int], tz: ZoneInfo, rules: Ruleset, through: Optional[date] = None) -> Standings:
@@ -509,11 +553,13 @@ def compute_standings(games: list[Game], division_id: Optional[int], tz: ZoneInf
         else:
             home.ties += 1; away.ties += 1
 
-    rows = [
-        Standing(team=name, rank=rank, wins=tally[name].wins, losses=tally[name].losses, ties=tally[name].ties,
-                 points=tally[name].points(rules), goals_for=tally[name].goals_for, goals_against=tally[name].goals_against)
-        for rank, name in enumerate(rank_teams(tally, results, rules), start=1)
-    ]
+    rows, rank = [], 1
+    for tier in rank_teams(tally, results, rules):
+        for name in tier:  # every team in a tier shares its rank, and the next tier skips past them
+            t = tally[name]
+            rows.append(Standing(team=name, rank=rank, wins=t.wins, losses=t.losses, ties=t.ties,
+                                 points=t.points(rules), goals_for=t.goals_for, goals_against=t.goals_against))
+        rank += len(tier)
     division_name = next((g.division_name for g in division_games if g.division_name), "") or ""
     return Standings(division=division_name, rows=rows, division_id=division_id)
 
@@ -560,13 +606,22 @@ def standings_for(game: Game, season: Season, tz: ZoneInfo, featured: bool, now:
 
 
 def standings_mismatch(api: Standings, computed: Standings) -> list[str]:
-    """Rows where our rebuilt table disagrees with the league's, so a wrong tiebreak or points rule is noticed."""
-    def key(rows):
-        return [(r.rank, r.team, r.record, r.points) for r in rows]
-    if key(api.rows) == key(computed.rows):
-        return []
-    return [f"api: {r.rank}. {r.team} {r.record} {r.points} pts" for r in api.rows] + \
-           [f"computed: {r.rank}. {r.team} {r.record} {r.points} pts" for r in computed.rows]
+    """Teams whose rebuilt rank, record or points disagree with the league's, so a wrong points or
+    tiebreak rule gets noticed. The order teams are listed in within a shared rank is not compared:
+    the league lists tied teams in its own order, and that carries no meaning."""
+    def by_team(standings: Standings) -> dict[str, tuple]:
+        return {row.team: (row.rank, row.record, row.points) for row in standings.rows}
+
+    league, rebuilt = by_team(api), by_team(computed)
+
+    def describe(entry: Optional[tuple]) -> str:
+        return "absent" if entry is None else f"{entry[0]}. {entry[1]} {entry[2]} pts"
+
+    return [
+        f"{team}: league says {describe(league.get(team))}, rebuilt says {describe(rebuilt.get(team))}"
+        for team in sorted(set(league) | set(rebuilt))
+        if league.get(team) != rebuilt.get(team)
+    ]
 
 
 # ------------------------------------------------------------------------ selection
@@ -824,8 +879,11 @@ def main(argv: Optional[list[str]] = None) -> int:
 
     try:
         seasons = load_seasons(config, root / config["cache_dir"], now.astimezone(tz).date())
-    except (urllib.error.URLError, ValueError, KeyError) as exc:
+    except (FetchError, urllib.error.URLError, ValueError, KeyError) as exc:
         print(f"error: failed to load seasons: {exc}", file=sys.stderr)
+        if isinstance(exc, FetchError) and exc.status == 404:
+            print("hint: a 404 on a route that used to work means Bond Sports changed its API; "
+                  "check what the league's own schedule page calls now.", file=sys.stderr)
         return 1
 
     for season in seasons:
