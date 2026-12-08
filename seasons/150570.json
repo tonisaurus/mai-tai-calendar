@@ -167,34 +167,34 @@
           "id": 11942,
           "logoUrl": null,
           "name": "Barracuda",
-          "score": null
+          "score": 1
         },
         "awayTeamStats": null,
         "endDateTime": "2026-12-08T03:45:00.000Z",
         "eventId": 7038634,
-        "gameId": null,
+        "gameId": 33431,
         "homeTeam": {
           "divisionId": 1904,
           "divisionName": "19. Monday Women's Sept-Nov 26",
           "id": 11944,
           "logoUrl": null,
           "name": "Latin Girls",
-          "score": null
+          "score": 2
         },
         "homeTeamStats": null,
-        "includedInStandings": null,
-        "overtime": null,
+        "includedInStandings": true,
+        "overtime": false,
         "privateNote": null,
         "publicNote": null,
-        "shootout": null,
+        "shootout": false,
         "space": {
           "id": 7744,
           "name": "Field 1"
         },
-        "stageId": null,
+        "stageId": 1706,
         "stageName": "Regular Season",
         "startDateTime": "2026-12-08T03:00:00.000Z",
-        "status": "scheduled"
+        "status": "final"
       },
       {
         "awayTeam": {
@@ -203,34 +203,34 @@
           "id": 11946,
           "logoUrl": null,
           "name": "Manchester",
-          "score": null
+          "score": 5
         },
         "awayTeamStats": null,
         "endDateTime": "2026-12-08T04:35:00.000Z",
         "eventId": 7038633,
-        "gameId": null,
+        "gameId": 33433,
         "homeTeam": {
           "divisionId": 1904,
           "divisionName": "19. Monday Women's Sept-Nov 26",
           "id": 11948,
           "logoUrl": null,
           "name": "Serendipity",
-          "score": null
+          "score": 5
         },
         "homeTeamStats": null,
-        "includedInStandings": null,
-        "overtime": null,
+        "includedInStandings": true,
+        "overtime": false,
         "privateNote": null,
         "publicNote": null,
-        "shootout": null,
+        "shootout": false,
         "space": {
           "id": 7744,
           "name": "Field 1"
         },
-        "stageId": null,
+        "stageId": 1706,
         "stageName": "Regular Season",
         "startDateTime": "2026-12-08T03:50:00.000Z",
-        "status": "scheduled"
+        "status": "final"
       },
       {
         "awayTeam": {
@@ -239,34 +239,34 @@
           "id": 11947,
           "logoUrl": null,
           "name": "Phantom FC",
-          "score": null
+          "score": 4
         },
         "awayTeamStats": null,
         "endDateTime": "2026-12-08T05:25:00.000Z",
         "eventId": 7038632,
-        "gameId": null,
+        "gameId": 33434,
         "homeTeam": {
           "divisionId": 1904,
           "divisionName": "19. Monday Women's Sept-Nov 26",
           "id": 11941,
           "logoUrl": null,
           "name": "AC Milan",
-          "score": null
+          "score": 0
         },
         "homeTeamStats": null,
-        "includedInStandings": null,
-        "overtime": null,
+        "includedInStandings": true,
+        "overtime": false,
         "privateNote": null,
         "publicNote": null,
-        "shootout": null,
+        "shootout": false,
         "space": {
           "id": 7744,
           "name": "Field 1"
         },
-        "stageId": null,
+        "stageId": 1706,
         "stageName": "Regular Season",
         "startDateTime": "2026-12-08T04:40:00.000Z",
-        "status": "scheduled"
+        "status": "final"
       },
       {
         "awayTeam": {
@@ -275,34 +275,34 @@
           "id": 11945,
           "logoUrl": null,
           "name": "Mai Tai",
-          "score": null
+          "score": 0
         },
         "awayTeamStats": null,
         "endDateTime": "2026-12-08T06:15:00.000Z",
         "eventId": 7038631,
-        "gameId": null,
+        "gameId": 33436,
         "homeTeam": {
           "divisionId": 1904,
           "divisionName": "19. Monday Women's Sept-Nov 26",
           "id": 11943,
           "logoUrl": null,
           "name": "Kit's Team",
-          "score": null
+          "score": 2
         },
         "homeTeamStats": null,
-        "includedInStandings": null,
-        "overtime": null,
+        "includedInStandings": true,
+        "overtime": false,
         "privateNote": null,
         "publicNote": null,
-        "shootout": null,
+        "shootout": false,
         "space": {
           "id": 7744,
           "name": "Field 1"
         },
-        "stageId": null,
+        "stageId": 1706,
         "stageName": "Regular Season",
         "startDateTime": "2026-12-08T05:30:00.000Z",
-        "status": "scheduled"
+        "status": "final"
       },
       {
         "awayTeam": {
@@ -1336,15 +1336,59 @@
       "divisionName": "19. Monday Women's Sept-Nov 26",
       "standings": [
         {
-          "gamesPlayed": 1,
+          "gamesPlayed": 2,
           "losses": 0,
           "overtimeLosses": 0,
           "overtimeWins": 0,
-          "points": 3,
-          "pointsAgainst": 1,
-          "pointsScored": 4,
-          "pointsScoredDifferential": 3,
+          "points": 6,
+          "pointsAgainst": 2,
+          "pointsScored": 7,
+          "pointsScoredDifferential": 5,
           "rank": 1,
+          "shootoutLosses": 0,
+          "shootoutWins": 0,
+          "shutouts": 1,
+          "sportSpecificStats": {},
+          "team": {
+            "id": 11947,
+            "logoUrl": null,
+            "name": "Phantom FC"
+          },
+          "winPercentage": "1.000",
+          "wins": 2
+        },
+        {
+          "gamesPlayed": 2,
+          "losses": 0,
+          "overtimeLosses": 0,
+          "overtimeWins": 0,
+          "points": 6,
+          "pointsAgainst": 3,
+          "pointsScored": 6,
+          "pointsScoredDifferential": 3,
+          "rank": 2,
+          "shootoutLosses": 0,
+          "shootoutWins": 0,
+          "shutouts": 1,
+          "sportSpecificStats": {},
+          "team": {
+            "id": 11943,
+            "logoUrl": null,
+            "name": "Kit's Team"
+          },
+          "winPercentage": "1.000",
+          "wins": 2
+        },
+        {
+          "gamesPlayed": 2,
+          "losses": 0,
+          "overtimeLosses": 0,
+          "overtimeWins": 0,
+          "points": 4,
+          "pointsAgainst": 6,
+          "pointsScored": 9,
+          "pointsScoredDifferential": 3,
+          "rank": 3,
           "shootoutLosses": 0,
           "shootoutWins": 0,
           "shutouts": 0,
@@ -1354,85 +1398,19 @@
             "logoUrl": null,
             "name": "Manchester"
           },
-          "winPercentage": "1.000",
+          "winPercentage": ".750",
           "wins": 1
         },
         {
-          "gamesPlayed": 1,
-          "losses": 0,
-          "overtimeLosses": 0,
-          "overtimeWins": 0,
-          "points": 3,
-          "pointsAgainst": 2,
-          "pointsScored": 3,
-          "pointsScoredDifferential": 1,
-          "rank": 2,
-          "shootoutLosses": 0,
-          "shootoutWins": 0,
-          "shutouts": 0,
-          "sportSpecificStats": {},
-          "team": {
-            "id": 11947,
-            "logoUrl": null,
-            "name": "Phantom FC"
-          },
-          "winPercentage": "1.000",
-          "wins": 1
-        },
-        {
-          "gamesPlayed": 1,
-          "losses": 0,
-          "overtimeLosses": 0,
-          "overtimeWins": 0,
-          "points": 3,
-          "pointsAgainst": 3,
-          "pointsScored": 4,
-          "pointsScoredDifferential": 1,
-          "rank": 3,
-          "shootoutLosses": 0,
-          "shootoutWins": 0,
-          "shutouts": 0,
-          "sportSpecificStats": {},
-          "team": {
-            "id": 11943,
-            "logoUrl": null,
-            "name": "Kit's Team"
-          },
-          "winPercentage": "1.000",
-          "wins": 1
-        },
-        {
-          "gamesPlayed": 1,
-          "losses": 0,
+          "gamesPlayed": 2,
+          "losses": 1,
           "overtimeLosses": 0,
           "overtimeWins": 0,
           "points": 3,
           "pointsAgainst": 4,
-          "pointsScored": 6,
-          "pointsScoredDifferential": 2,
+          "pointsScored": 4,
+          "pointsScoredDifferential": 0,
           "rank": 4,
-          "shootoutLosses": 0,
-          "shootoutWins": 0,
-          "shutouts": 0,
-          "sportSpecificStats": {},
-          "team": {
-            "id": 11945,
-            "logoUrl": null,
-            "name": "Mai Tai"
-          },
-          "winPercentage": "1.000",
-          "wins": 1
-        },
-        {
-          "gamesPlayed": 1,
-          "losses": 1,
-          "overtimeLosses": 0,
-          "overtimeWins": 0,
-          "points": 0,
-          "pointsAgainst": 3,
-          "pointsScored": 2,
-          "pointsScoredDifferential": -1,
-          "rank": 5,
           "shootoutLosses": 0,
           "shootoutWins": 0,
           "shutouts": 0,
@@ -1442,19 +1420,63 @@
             "logoUrl": null,
             "name": "Latin Girls"
           },
-          "winPercentage": ".000",
-          "wins": 0
+          "winPercentage": ".500",
+          "wins": 1
         },
         {
-          "gamesPlayed": 1,
+          "gamesPlayed": 2,
           "losses": 1,
           "overtimeLosses": 0,
           "overtimeWins": 0,
-          "points": 0,
-          "pointsAgainst": 4,
-          "pointsScored": 1,
-          "pointsScoredDifferential": -3,
+          "points": 3,
+          "pointsAgainst": 6,
+          "pointsScored": 6,
+          "pointsScoredDifferential": 0,
+          "rank": 5,
+          "shootoutLosses": 0,
+          "shootoutWins": 0,
+          "shutouts": 0,
+          "sportSpecificStats": {},
+          "team": {
+            "id": 11945,
+            "logoUrl": null,
+            "name": "Mai Tai"
+          },
+          "winPercentage": ".500",
+          "wins": 1
+        },
+        {
+          "gamesPlayed": 2,
+          "losses": 1,
+          "overtimeLosses": 0,
+          "overtimeWins": 0,
+          "points": 1,
+          "pointsAgainst": 11,
+          "pointsScored": 9,
+          "pointsScoredDifferential": -2,
           "rank": 6,
+          "shootoutLosses": 0,
+          "shootoutWins": 0,
+          "shutouts": 0,
+          "sportSpecificStats": {},
+          "team": {
+            "id": 11948,
+            "logoUrl": null,
+            "name": "Serendipity"
+          },
+          "winPercentage": ".250",
+          "wins": 0
+        },
+        {
+          "gamesPlayed": 2,
+          "losses": 2,
+          "overtimeLosses": 0,
+          "overtimeWins": 0,
+          "points": 0,
+          "pointsAgainst": 6,
+          "pointsScored": 2,
+          "pointsScoredDifferential": -4,
+          "rank": 7,
           "shootoutLosses": 0,
           "shootoutWins": 0,
           "shutouts": 0,
@@ -1468,15 +1490,15 @@
           "wins": 0
         },
         {
-          "gamesPlayed": 1,
-          "losses": 1,
+          "gamesPlayed": 2,
+          "losses": 2,
           "overtimeLosses": 0,
           "overtimeWins": 0,
           "points": 0,
-          "pointsAgainst": 4,
+          "pointsAgainst": 8,
           "pointsScored": 3,
-          "pointsScoredDifferential": -1,
-          "rank": 6,
+          "pointsScoredDifferential": -5,
+          "rank": 8,
           "shootoutLosses": 0,
           "shootoutWins": 0,
           "shutouts": 0,
@@ -1485,28 +1507,6 @@
             "id": 11941,
             "logoUrl": null,
             "name": "AC Milan"
-          },
-          "winPercentage": ".000",
-          "wins": 0
-        },
-        {
-          "gamesPlayed": 1,
-          "losses": 1,
-          "overtimeLosses": 0,
-          "overtimeWins": 0,
-          "points": 0,
-          "pointsAgainst": 6,
-          "pointsScored": 4,
-          "pointsScoredDifferential": -2,
-          "rank": 8,
-          "shootoutLosses": 0,
-          "shootoutWins": 0,
-          "shutouts": 0,
-          "sportSpecificStats": {},
-          "team": {
-            "id": 11948,
-            "logoUrl": null,
-            "name": "Serendipity"
           },
           "winPercentage": ".000",
           "wins": 0
