@@ -513,33 +513,36 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:bondsports-event-7038803@mai-tai-calendar
-DTSTAMP:20261208T064721Z
-LAST-MODIFIED:20261208T064721Z
-SEQUENCE:1
+DTSTAMP:20261215T113203Z
+LAST-MODIFIED:20261215T113203Z
+SEQUENCE:2
 DTSTART:20261215T035000Z
 DTEND:20261215T043500Z
-SUMMARY:Mai Tai (5th\, 1-1) vs AC Milan (8th\, 0-2)
-DESCRIPTION:Mai Tai (home) vs AC Milan (away)\nField 1\n\nStandings:\n1. Ph
- antom FC 2-0\, 6 pts\, GD +5\n2. Kit's Team 2-0\, 6 pts\, GD +3\n3. Manche
- ster 1-0-1\, 4 pts\, GD +3\n4. Latin Girls 1-1\, 3 pts\, GD +0\n5. Mai Tai
-  1-1\, 3 pts\, GD +0\n6. Serendipity 0-1-1\, 1 pts\, GD -2\n7. Barracuda 0
- -2\, 0 pts\, GD -4\n8. AC Milan 0-2\, 0 pts\, GD -5\n\nUpdated Dec 7\, 202
- 6 10:47 PM PST
+SUMMARY:Mai Tai 3 - 1 AC Milan (W)
+DESCRIPTION:Final: Mai Tai 3 - 1 AC Milan (W)\nField 1\n\nStandings after t
+ his game:\n1. Phantom FC 3-0\, 9 pts\, GD +13\n2. Kit's Team 3-0\, 9 pts\,
+  GD +10\n3. Latin Girls 2-1\, 6 pts\, GD +4\n4. Mai Tai 2-1\, 6 pts\, GD +
+ 2\n5. Manchester 1-1-1\, 4 pts\, GD -4\n6. Serendipity 0-2-1\, 1 pts\, GD 
+ -6\n7. AC Milan 0-3\, 0 pts\, GD -7\n8. Barracuda 0-3\, 0 pts\, GD -12\n\n
+ Updated Dec 15\, 2026 3:32 AM PST
 LOCATION:Sports House\, 3151 Edison Way\, Redwood City\, CA 94063
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:bondsports-event-7038810@mai-tai-calendar
-DTSTAMP:20261124T233115Z
-LAST-MODIFIED:20261124T233115Z
-SEQUENCE:0
+DTSTAMP:20261215T113203Z
+LAST-MODIFIED:20261215T113203Z
+SEQUENCE:1
 DTSTART:20261222T030000Z
 DTEND:20261222T034500Z
-SUMMARY:Mai Tai vs Manchester
-DESCRIPTION:Mai Tai (home) vs Manchester (away)\nField 1\n\nStandings and r
- ecords are added the week of the game.\n\nUpdated Nov 24\, 2026 3:31 PM PS
- T
+SUMMARY:Mai Tai (4th\, 2-1) vs Manchester (5th\, 1-1-1)
+DESCRIPTION:Mai Tai (home) vs Manchester (away)\nField 1\n\nStandings:\n1. 
+ Phantom FC 3-0\, 9 pts\, GD +13\n2. Kit's Team 3-0\, 9 pts\, GD +10\n3. La
+ tin Girls 2-1\, 6 pts\, GD +4\n4. Mai Tai 2-1\, 6 pts\, GD +2\n5. Manchest
+ er 1-1-1\, 4 pts\, GD -4\n6. Serendipity 0-2-1\, 1 pts\, GD -6\n7. AC Mila
+ n 0-3\, 0 pts\, GD -7\n8. Barracuda 0-3\, 0 pts\, GD -12\n\nUpdated Dec 15
+ \, 2026 3:32 AM PST
 LOCATION:Sports House\, 3151 Edison Way\, Redwood City\, CA 94063
 STATUS:CONFIRMED
 TRANSP:OPAQUE
