@@ -531,18 +531,18 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:bondsports-event-7038810@mai-tai-calendar
-DTSTAMP:20261215T113203Z
-LAST-MODIFIED:20261215T113203Z
-SEQUENCE:1
+DTSTAMP:20261222T202724Z
+LAST-MODIFIED:20261222T202724Z
+SEQUENCE:2
 DTSTART:20261222T030000Z
 DTEND:20261222T034500Z
-SUMMARY:Mai Tai (4th\, 2-1) vs Manchester (5th\, 1-1-1)
-DESCRIPTION:Mai Tai (home) vs Manchester (away)\nField 1\n\nStandings:\n1. 
- Phantom FC 3-0\, 9 pts\, GD +13\n2. Kit's Team 3-0\, 9 pts\, GD +10\n3. La
- tin Girls 2-1\, 6 pts\, GD +4\n4. Mai Tai 2-1\, 6 pts\, GD +2\n5. Manchest
- er 1-1-1\, 4 pts\, GD -4\n6. Serendipity 0-2-1\, 1 pts\, GD -6\n7. AC Mila
- n 0-3\, 0 pts\, GD -7\n8. Barracuda 0-3\, 0 pts\, GD -12\n\nUpdated Dec 15
- \, 2026 3:32 AM PST
+SUMMARY:Mai Tai 5 - 0 Manchester (W)
+DESCRIPTION:Final: Mai Tai 5 - 0 Manchester (W)\nField 1\n\nStandings after
+  this game:\n1. Kit's Team 4-0\, 12 pts\, GD +11\n1. Phantom FC 4-0\, 12 p
+ ts\, GD +18\n3. Mai Tai 3-1\, 9 pts\, GD +7\n4. Latin Girls 2-2\, 6 pts\, 
+ GD +3\n5. Manchester 1-2-1\, 4 pts\, GD -9\n6. AC Milan 1-3\, 3 pts\, GD -
+ 1\n7. Serendipity 0-3-1\, 1 pts\, GD -11\n8. Barracuda 0-4\, 0 pts\, GD -1
+ 8\n\nUpdated Dec 22\, 2026 12:27 PM PST
 LOCATION:Sports House\, 3151 Edison Way\, Redwood City\, CA 94063
 STATUS:CONFIRMED
 TRANSP:OPAQUE
